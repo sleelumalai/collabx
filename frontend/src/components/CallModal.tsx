@@ -17,7 +17,7 @@ export default function CallModal({ mode, callType, remoteUser, onClose, incomin
   const remoteVideoRef = useRef<HTMLVideoElement>(null)
   const pcRef = useRef<RTCPeerConnection | null>(null)
   const localStreamRef = useRef<MediaStream | null>(null)
-  const ringtoneRef = useRef<HTMLAudioElement | null>(null)
+  const ringtoneRef = useRef<{ stop: () => void } | null>(null)
   const [status, setStatus] = useState(mode === 'incoming' ? 'Incoming call...' : 'Calling...')
   const [muted, setMuted] = useState(false)
   const [camOff, setCamOff] = useState(false)
